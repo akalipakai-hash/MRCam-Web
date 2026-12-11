@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MRCam v2.3 (Liquid Glass) — Aplikasi Kamera Android Camera2 + OpenGL</title>
+<meta name="claude:search" content="Halaman promosi MRCam, aplikasi kamera Android bergaya iOS Liquid Glass buatan mrzqim. Berisi 8 mode kamera, demo interaktif bokeh dan Horizon Lock, changelog, hitungan mundur rilis 15 Desember 2026 13.00 WIB, dan tombol unduh APK.">
+<meta name="description" content="MRCam v2.3: kamera Android (Camera2 + OpenGL) bergaya Liquid Glass. 8 mode, bokeh Potret/Sinematik, HDR+, Malam, Foto 360°, Foto Live, stabilisasi gyro. Android 11+.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Manrope:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#f2f2f2;--bg-el:#fff;--bg-sub:#e7e7e7;--fg:#111;--fg2:#525252;--fg3:#838282;--hair:#1e1e1e1f;--strong:#1e1e1e;--echo1:#bfbfbf;--echo2:#c9c9c9;--echo3:#d2d2d2;--echo4:#dcdcdc;--nav:#f2f2f2eb;--foot:#1e1e1e;--footfg:#f6f6f6;--footmut:#f6f6f69e;--pill:#111;--pillfg:#f2f2f2;--ease:cubic-bezier(.77,0,.175,1);color-scheme:light}
+:root[data-theme=dark]{--bg:#0c0c0d;--bg-el:#161618;--bg-sub:#141416;--fg:#f4f4f4;--fg2:#b4b4b8;--fg3:#82828a;--hair:#ffffff1f;--strong:#f4f4f4;--echo1:#303034;--echo2:#26262a;--echo3:#1e1e21;--echo4:#161619;--nav:#0c0c0deb;--foot:#070708;--footfg:#f4f4f4;--footmut:#f4f4f499;--pill:#f4f4f4;--pillfg:#0c0c0d;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-top:env(safe-area-inset-top,0px)}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+.d{font-family:Sora,sans-serif;letter-spacing:-.03em}.m{font-family:'JetBrains Mono',monospace}
+.wrap{max-width:80rem;margin:0 auto;padding:0 20px}
+.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--fg3);font-weight:500}
+nav.top{position:sticky;top:0;z-index:50;background:var(--nav);border-bottom:1px solid var(--hair);backdrop-filter:blur(12px)}
+nav.top .in{height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:baseline;gap:8px}.logo b{font-size:16px;text-transform:uppercase;letter-spacing:-.04em}.logo span{font-size:11px;color:var(--fg3)}
+.links{display:none;gap:28px;list-style:none;padding:0}.links a{font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--fg2)}.links a:hover{color:var(--fg)}
+@media(min-width:1024px){.links{display:flex}}
+.ctl{display:flex;gap:8px;align-items:center}
+.chip{height:36px;padding:0 12px;border:1px solid var(--hair);border-radius:99px;display:inline-flex;align-items:center;font-size:11px;font-weight:500;letter-spacing:.06em;gap:4px}
+.chip button{padding:4px 8px;border-radius:99px}.chip button.on{background:var(--pill);color:var(--pillfg)}
+.chip.solid{background:var(--pill);color:var(--pillfg);border-color:var(--pill)}
+.chip.ic{width:36px;padding:0;justify-content:center;font-size:16px}
+#burger{display:inline-flex}@media(min-width:1024px){#burger{display:none}.mnav{display:none!important}}
+.mnav{display:none;border-top:1px solid var(--hair);background:var(--bg)}.mnav.open{display:block}
+.mnav a{display:block;padding:16px 0;font-size:15px;letter-spacing:.1em;text-transform:uppercase;font-weight:500}.mnav a+a{border-top:0}
+.mnav .wrap{padding-bottom:12px;border-bottom:1px solid var(--hair)}
+/* hero */
+.hero{min-height:calc(100svh - 64px);display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:24px 20px 28px}
+.meta{display:flex;flex-wrap:wrap;gap:10px 14px;justify-content:center;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--fg2)}
+.big{position:relative;display:inline-block;user-select:none;margin:auto 0}
+.big h1,.big .ec{font-size:clamp(64px,21vw,260px);font-weight:700;line-height:.9;text-transform:uppercase;letter-spacing:-.06em}
+.big .ec{position:absolute;inset:0;pointer-events:none;animation:drift .85s var(--ease) both}
+.big .ec:nth-child(1){color:var(--echo1);transform:translateY(-.12em)}.big .ec:nth-child(2){color:var(--echo2);transform:translateY(-.24em)}.big .ec:nth-child(3){color:var(--echo3);transform:translateY(-.36em)}.big .ec:nth-child(4){color:var(--echo4);transform:translateY(-.48em)}
+.big h1{position:relative;z-index:2}
+@keyframes drift{from{transform:translateY(0);opacity:0}}
+.tag{max-width:36rem;font-size:14px;line-height:1.7;color:var(--fg2);margin:0 auto}
+.cue{margin-top:20px;display:inline-flex;flex-direction:column;align-items:center;gap:8px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--fg3)}
+.cue i{width:36px;height:36px;border:1px solid var(--hair);border-radius:50%;display:grid;place-items:center;font-style:normal;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+/* sections */
+section{padding:56px 0}
+.vline{width:1px;height:64px;background:var(--hair);margin:0 auto 48px}
+.quote{font-size:clamp(28px,5vw,56px);line-height:1.08;font-weight:700;text-align:center;max-width:56rem;margin:0 auto}.quote em{font-family:Georgia,serif;font-weight:400}
+.card{border:1px solid var(--strong);background:var(--bg-el);padding:28px;max-width:56rem;margin:48px auto 0}
+.badge{display:inline-flex;gap:8px;align-items:center;background:var(--pill);color:var(--pillfg);border-radius:99px;padding:6px 14px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.btn{display:inline-flex;gap:10px;align-items:center;border-radius:99px;padding:14px 24px;font-weight:700;font-size:14px;background:var(--pill);color:var(--pillfg)}
+.btn.o{background:none;color:var(--fg);border:1px solid var(--hair);padding:10px 18px;font-size:12px;font-weight:500}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.cl{list-style:none;padding:0;display:grid;gap:8px;font-size:12px;line-height:1.6;color:var(--fg2)}.cl li{display:flex;gap:8px}.cl li:before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--fg);margin-top:7px}
+.g3{display:grid;gap:32px;grid-template-columns:1fr;margin-top:56px;padding-top:40px;border-top:1px solid var(--hair)}
+@media(min-width:768px){.g3{grid-template-columns:repeat(3,1fr)}}
+.g3 h3,.sec h2{text-transform:uppercase}.g3 h3{font-size:18px}.g3 p{margin-top:10px;font-size:14px;font-weight:300;line-height:1.7;color:var(--fg2)}
+.sec h2{font-size:clamp(28px,4vw,40px);margin-top:8px;font-weight:700;text-transform:none}
+.sec .head{display:flex;flex-direction:column;gap:14px;justify-content:space-between;margin-bottom:36px}
+@media(min-width:768px){.sec .head{flex-direction:row;align-items:flex-end}}
+.sec .head p{max-width:24rem;font-size:14px;font-weight:300;color:var(--fg2)}
+/* showcase glass tiles */
+.grid12{display:grid;gap:20px;grid-template-columns:1fr}
+@media(min-width:768px){.grid12{grid-template-columns:repeat(12,1fr)}.s8{grid-column:span 8}.s4{grid-column:span 4}.s5{grid-column:span 5}.s7{grid-column:span 7}}
+.tile{position:relative;overflow:hidden;border:1px solid var(--hair);padding:24px;min-height:340px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:#111}
+.tile .bg{position:absolute;inset:0;filter:grayscale(22%);transition:transform .7s var(--ease),filter .7s var(--ease)}
+.tile:hover .bg{filter:none;transform:scale(1.05)}
+.tile>*:not(.bg){position:relative;z-index:2}
+.t1 .bg{background:radial-gradient(circle at 74% 28%,#ffb86b88,transparent 45%),linear-gradient(135deg,#1c2a44,#0a0f1c)}
+.t2 .bg{background:radial-gradient(circle at 30% 70%,#7bd3ff77,transparent 50%),linear-gradient(160deg,#2b1d4a,#0b0b14)}
+.t3 .bg{background:radial-gradient(circle at 50% 50%,#6bff9a55,transparent 55%),linear-gradient(200deg,#0f2a24,#08100e)}
+.t4{background:var(--bg-el);color:var(--fg)}.t4 .bg{background:linear-gradient(135deg,transparent,var(--bg-sub))}
+.tile .mono{font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:.75}
+.pillw{border:1px solid #ffffff40;border-radius:99px;padding:3px 12px;font-size:11px}
+.seg{display:inline-flex;gap:4px;border:1px solid #ffffff40;border-radius:99px;padding:4px;background:#ffffff14;backdrop-filter:blur(10px)}
+.seg button{padding:4px 12px;border-radius:99px;font-size:12px;color:#fff}.seg button.on{background:#fff;color:#111}
+/* modes */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tabs button{border:1px solid var(--hair);border-radius:99px;padding:8px 16px;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--fg2)}
+.tabs button.on{background:var(--pill);color:var(--pillfg);border-color:var(--pill)}
+.mode{display:grid;gap:24px;grid-template-columns:1fr;border:1px solid var(--hair);background:var(--bg-el);padding:24px}
+@media(min-width:900px){.mode{grid-template-columns:1fr 1fr;padding:36px}}
+.mode h3{font-size:28px}.mode .sub{margin:4px 0 12px;font-size:14px;font-weight:500;color:var(--fg2)}.mode p.b{font-size:15px;font-weight:300;line-height:1.7;color:var(--fg2)}
+.mode ul{list-style:none;padding:0;margin:16px 0;display:grid;gap:10px;font-size:14px}.mode li:before{content:"✓ ";font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stats div{border:1px solid var(--hair);padding:10px;background:var(--bg)}.stats small{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg3)}.stats b{display:block;margin-top:4px;font-size:12px}
+.sim{background:#0a0a0c;color:#fff;border:1px solid var(--hair);padding:18px}
+.view{position:relative;height:224px;margin:12px 0;overflow:hidden;background:linear-gradient(160deg,#2a3a5e,#0d1424);display:grid;place-items:center;text-align:center;cursor:pointer}
+.view .sub1{position:absolute;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd9a0,#e0763a);transition:left .6s var(--ease),top .6s var(--ease),filter .4s}
+.view .bk{position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,#7bd3ff66 0 30px,transparent 32px),radial-gradient(circle at 80% 70%,#ff8fd666 0 40px,transparent 42px),radial-gradient(circle at 65% 15%,#ffe08a55 0 22px,transparent 24px);transition:filter .3s}
+.view span{position:relative;z-index:2;font-size:12px;font-weight:700;background:#0008;padding:4px 10px;border-radius:99px;backdrop-filter:blur(6px)}
+input[type=range]{width:100%;accent-color:#fff;height:6px}
+.rng{display:flex;justify-content:space-between;font-size:10px;color:#ffffff99;margin-top:4px}
+/* cards */
+.g3c{display:grid;gap:20px;grid-template-columns:1fr}@media(min-width:768px){.g3c{grid-template-columns:repeat(3,1fr)}}
+.fc{border:1px solid var(--hair);background:var(--bg-el);padding:26px;display:flex;flex-direction:column;justify-content:space-between;min-height:260px}
+.ico{width:64px;height:64px;border:1px solid var(--strong);display:grid;place-items:center;font-size:26px;transition:transform .45s var(--ease)}.fc:hover .ico{transform:rotate(12deg)}
+.fc h3{font-size:20px;margin-top:24px}.fc p{margin-top:10px;font-size:14px;font-weight:300;line-height:1.7;color:var(--fg2)}
+.panel{border:1px solid var(--hair);background:var(--bg-el);padding:28px;margin-top:20px}
+.panel h2{font-size:26px;margin:8px 0 10px}.panel>p{font-size:14px;font-weight:300;line-height:1.7;color:var(--fg2)}
+.sg{display:grid;gap:14px;grid-template-columns:1fr;margin-top:20px}@media(min-width:640px){.sg{grid-template-columns:1fr 1fr}}
+.sg div{border:1px solid var(--hair);background:var(--bg);padding:16px}.sg h4{font-size:14px}.sg p{margin-top:6px;font-size:12px;font-weight:300;line-height:1.6;color:var(--fg2)}
+.two{display:grid;gap:28px;grid-template-columns:1fr}@media(min-width:900px){.two{grid-template-columns:1fr 1fr;align-items:center}}
+.horz{position:relative;height:224px;overflow:hidden;background:#0a0a0c;display:grid;place-items:center}
+.horz .fr{position:relative;width:200px;height:150px;border:2px solid #fff;overflow:hidden;transition:transform .15s}
+.horz .sc{position:absolute;left:-60%;top:-60%;width:220%;height:220%;background:linear-gradient(#6aa8e8 50%,#2c5a34 50%);transition:transform .1s}
+.horz .sc:after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#fff}
+.horz .hz{position:absolute;z-index:3;font-size:10px;border:1px solid #fff9;background:#0006;padding:2px 8px;color:#fff}
+.sb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.sb button{border:1px solid #ffffff40;border-radius:99px;padding:6px;font-size:11px;color:#fff}.sb button.on{background:#fff;color:#111}
+pre.code{background:#0a0a0c;color:#e8e8ea;font-size:12px;line-height:1.7;padding:18px;overflow-x:auto;margin-top:16px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:16px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--hair);vertical-align:top}th{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg3);font-weight:500}td:first-child{white-space:nowrap;font-weight:500}.tw{overflow-x:auto}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.cd div{border:1px solid var(--hair);background:var(--bg);padding:18px 6px;text-align:center}.cd b{display:block;font-size:clamp(34px,10vw,84px);line-height:1;font-weight:700;font-variant-numeric:tabular-nums}.cd small{display:block;margin-top:8px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--fg3)}
+footer{background:var(--foot);color:var(--footfg);margin-top:48px;padding-bottom:env(safe-area-inset-bottom,0px)}
+footer .g{display:grid;gap:36px;grid-template-columns:1fr;padding:52px 0}@media(min-width:900px){footer .g{grid-template-columns:1.2fr .8fr 1.2fr}}
+footer .mut{color:var(--footmut);font-size:14px;font-weight:300;line-height:1.7}footer ul{list-style:none;padding:0;display:grid;gap:8px;color:var(--footmut);font-size:14px}
+footer .lbl{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--footmut);margin-bottom:12px}
+.btn.fb{color:var(--footfg);border-color:#ffffff33}.cr small{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--footmut)}.cr div{margin-bottom:12px;font-weight:700}
+.bar{border-top:1px solid #ffffff14;display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:space-between;padding:18px 0;font-size:12px;color:var(--footmut)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv,.ec,.cue i{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}.big .ec:nth-child(n){transform:translateY(calc(-.12em*var(--n,1)))!important}}
+/* ===== MRCam identity: glass + aurora ===== */
+:root{--a1:#7c5cff;--a2:#18d6c8;--g:linear-gradient(120deg,#7c5cff,#18d6c8);--r:24px;--bg:#eceefa;--bg-el:#ffffffb3;--bg-sub:#e1e4f5;--hair:#6b6fa733;--strong:#6b6fa755;--nav:#ffffffb0;--pill:#14142b;--pillfg:#fff}
+:root[data-theme=dark]{--bg:#07070f;--bg-el:#16162299;--bg-sub:#12121c;--hair:#ffffff1c;--strong:#ffffff33;--nav:#14142199;--pill:#fff;--pillfg:#0a0a14}
+body{font-family:Manrope,system-ui,sans-serif}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(40vmax 40vmax at 85% 6%,#7c5cff45,transparent 60%),radial-gradient(45vmax 45vmax at 2% 45%,#18d6c855,transparent 60%),radial-gradient(35vmax 35vmax at 85% 95%,#ff6ba638,transparent 60%)}
+html{scroll-padding-top:90px}
+nav.top{top:10px;margin:10px 12px 0;border:1px solid var(--hair);border-radius:22px;background:var(--nav);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);box-shadow:0 10px 36px #00000018;overflow:hidden}
+nav.top .in{height:58px}
+.logo b{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:18px;text-transform:none}
+.logo b:after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--a2);margin-left:3px}
+.chip{border-radius:12px}.chip button{border-radius:8px}.chip.ic{border-radius:12px}
+.chip button.on,.chip.solid{background:var(--g);color:#fff;border-color:transparent}
+.mnav{background:transparent}.mnav .wrap{border-bottom:0}.mnav{counter-reset:n}
+.mnav a{display:flex;align-items:center;border-top:1px solid var(--hair);font-size:14px}
+.mnav a:before{counter-increment:n;content:"0" counter(n);font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--a1);margin-right:14px}
+.mnav a:after{content:"→";margin-left:auto;color:var(--fg3)}
+.meta span:nth-child(even){display:none}
+.meta span:nth-child(odd){border:1px solid var(--hair);border-radius:99px;padding:6px 14px;background:var(--bg-el);backdrop-filter:blur(10px)}
+.big{font-size:clamp(60px,20vw,240px)}
+.big .ec{display:none}
+.big h1{font-size:1em;text-transform:none;letter-spacing:-.05em;padding:0 .04em .08em;background:linear-gradient(100deg,var(--fg) 15%,#7c5cff 60%,#18d6c8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.big:before{content:"";position:absolute;z-index:3;pointer-events:none;right:.02em;top:-.24em;width:.5em;height:.5em;border-radius:50%;background:radial-gradient(circle at 30% 25%,#ffffffb0,#ffffff10 42%),linear-gradient(135deg,#7c5cff55,#18d6c855);border:1px solid #ffffff77;backdrop-filter:blur(6px);box-shadow:inset 0 0 22px #ffffff55,0 14px 44px #7c5cff55;animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(14px) scale(1.04)}}
+.cue i{border-radius:14px}
+.vline{display:none}
+.quote{text-align:left;margin:0 0 0}.quote em{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;font-family:inherit;font-style:italic}
+.card,.panel,.mode,.fc,.g3>div{border:1px solid var(--hair);border-radius:var(--r);background:var(--bg-el);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.card{box-shadow:0 24px 70px #7c5cff22}
+.g3{border-top:0;padding-top:0}.g3>div{padding:24px}
+.sg div,.stats div{border-radius:16px}
+.sim{border-radius:22px;background:linear-gradient(160deg,#17172e,#0a0a14)}.view,.horz{border-radius:16px}.horz .fr{border-radius:10px}
+.tile{border-radius:28px}
+.badge{background:var(--g);color:#fff}
+.btn{background:var(--g);color:#fff;border-radius:16px;box-shadow:0 10px 30px #7c5cff55}
+.btn.o{background:var(--bg-el);color:var(--fg);box-shadow:none;border:1px solid var(--hair);backdrop-filter:blur(10px);border-radius:14px}
+.btn.fb{color:var(--footfg);border-color:#ffffff33;background:#ffffff10}
+.cl li:before{background:var(--g)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px}.eyebrow:before{content:"";width:18px;height:2px;background:var(--g)}
+.tabs{flex-wrap:nowrap;overflow-x:auto;gap:4px;padding:6px;border:1px solid var(--hair);border-radius:20px;background:var(--bg-el);backdrop-filter:blur(14px);scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:0;border-radius:14px;white-space:nowrap}.tabs button.on{background:var(--g);color:#fff}
+.ico{border:0;border-radius:18px;background:var(--g);color:#fff}
+.cd{gap:12px}.cd div{background:var(--bg-el);border:1px solid var(--hair);border-radius:20px}
+.cd b{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+input[type=range]{accent-color:var(--a2)}
+footer{background:linear-gradient(160deg,#100e28,#07070f);border-radius:36px 36px 0 0;margin-top:64px}
+</style>
+</head>
+<body id="top">
+<nav class="top"><div class="wrap in">
+  <a href="#top" class="logo d"><b>MRCam</b><span class="m">v2.3</span></a>
+  <ul class="links">
+    <li><a href="#rilis" data-en="Release">Rilis</a></li><li><a href="#ringkasan" data-en="Overview">Ringkasan</a></li><li><a href="#mode-kamera" data-en="8 Modes">8 Mode</a></li><li><a href="#keunggulan" data-en="Features">Fitur</a></li><li><a href="#unduh" data-en="Download">Unduh</a></li><li><a href="#tentang" data-en="Credits">Kredit</a></li>
+  </ul>
+  <div class="ctl">
+    <button class="chip ic" id="theme" aria-label="Tema"><span id="tl">☾</span></button>
+    <div class="chip" id="lang"><button class="on" data-l="id">ID</button><button data-l="en">EN</button></div>
+    <a href="#unduh" class="chip solid" style="display:none" id="cta" data-en="DOWNLOAD">UNDUH</a>
+    <button class="chip ic" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><svg id="bi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path id="bp" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</div>
+<div class="mnav" id="mnav"><div class="wrap"><a href="#rilis" data-en="Release">Rilis</a><a href="#ringkasan" data-en="Overview">Ringkasan</a><a href="#mode-kamera" data-en="8 Modes">8 Mode</a><a href="#keunggulan" data-en="Features">Fitur</a><a href="#unduh" data-en="Download">Unduh</a><a href="#tentang" data-en="Credits">Kredit</a></div></div></nav>
+
+<header class="wrap hero">
+  <div class="meta m"><span>Liquid Glass Edition</span><span>•</span><span>v2.3.0</span><span>•</span><span>Android 11+</span></div>
+  <div>
+    <div class="big d"><span class="ec" aria-hidden="true">MRCam</span><span class="ec" aria-hidden="true">MRCam</span><span class="ec" aria-hidden="true">MRCam</span><span class="ec" aria-hidden="true">MRCam</span><h1>MRCam</h1></div>
+    <p class="tag" data-en="A Camera2 + OpenGL Android camera with an iOS Liquid Glass look: depth-aware bokeh, HDR+, night mode, 360° photos and gyro stabilization.">Kamera Android (Camera2 + OpenGL) bergaya iOS Liquid Glass: bokeh sadar-kedalaman, HDR+, mode malam, foto 360°, dan stabilisasi giroskop.</p>
+  </div>
+  <a href="#rilis" class="cue m"><span data-en="Scroll for release &amp; countdown">Gulir untuk Rilis &amp; Hitungan Mundur</span><i>↓</i></a>
+</header>
+
+<main>
+<section id="rilis"><div class="wrap">
+  <div class="vline"></div>
+  <blockquote class="quote d rv" data-en="“Not just a camera app — a cinematic experience in your hand.”">“Bukan sekadar kamera biasa, ini adalah pengalaman <em>sinematik</em> di genggaman.”</blockquote>
+  <div class="card rv">
+    <div class="row" style="justify-content:space-between;border-bottom:1px solid var(--hair);padding-bottom:16px;margin-bottom:20px"><span class="badge"><span>✓</span><span data-en="Coming soon">Segera Rilis</span></span><span class="m" style="font-size:11px;color:var(--fg3)">15 Des 2026 • 13.00 WIB</span></div>
+    <h2 class="d" style="font-size:26px" data-en="MRCam v2.3 releases on 15 December, 13:00 WIB">MRCam v2.3 rilis 15 Desember, pukul 13.00 WIB</h2>
+    <p style="margin-top:8px;font-size:14px;color:var(--fg2)" data-en="Install the APK on Android 11 or newer.">APK siap dipasang di HP Android 11 ke atas. Hasil foto &amp; video tersimpan di <span class="m">DCIM/MRCam</span>.</p>
+    <div class="row" style="margin-top:20px"><a href="#unduh" class="btn" data-en="⏱ See the countdown">⏱ Lihat Hitungan Mundur</a><span class="m" style="font-size:12px;color:var(--fg3)" data-en="Free • No ads • 129 MB">Gratis • Bebas Iklan • 129 MB</span></div>
+    <div class="row" style="margin-top:24px;padding-top:20px;border-top:1px solid var(--hair);justify-content:space-between"><span class="eyebrow" style="color:var(--fg)" data-en="Community &amp; updates">Komunitas &amp; Update</span><div class="row" style="gap:10px"><a href="https://www.tiktok.com/@rzqy_lyrics?_r=1&amp;_t=ZS-9C7wwAH3E2L" target="_blank" rel="noopener noreferrer" class="btn o">♪ <span data-en="Follow my TikTok">Follow TikTok</span> ↗</a><a href="https://whatsapp.com/channel/0029Vb9uIir8PgsE8LHFSb3n" target="_blank" rel="noopener noreferrer" class="btn o">✆ <span data-en="Follow the Channel">Follow Saluran WhatsApp</span> ↗</a></div></div>
+    <div style="margin-top:28px;padding-top:20px;border-top:1px solid var(--hair)">
+      <div class="row" style="justify-content:space-between;margin-bottom:12px"><b class="eyebrow" style="color:var(--fg)">Changelog v2.3</b><span class="m" style="font-size:11px;color:var(--fg3)">Portrait &amp; Sinematik</span></div>
+      <ul class="cl">
+        <li>Bintik kecil di mask subjek dibuang, tepi mask lebih bersih (kurang halo)</li>
+        <li>Anti-kedip adaptif: goyangan kecil diredam, gerak besar tetap diikuti</li>
+        <li>Sinematik: subjek utama stabil, pindah fokus hanya bila objek lain jelas lebih unggul</li>
+        <li>Pelacakan lebih halus (filter posisi-kecepatan) dan kotak fokus tidak berkedip</li>
+        <li>Lebih hemat: model orang dilewati bila berulang kali tidak menemukan apa pun</li>
+      </ul>
+    </div>
+  </div>
+  <div class="g3 rv" id="ringkasan">
+    <div><h3 class="d">MRCam v2.3 (Liquid Glass)</h3><p>Untuk pengguna harian yang ingin foto &amp; video langsung estetik, hingga kreator yang butuh kendali manual dan efek sinematik.</p></div>
+    <div><h3 class="d">Android 11 – 15+</h3><p>Camera2 + OpenGL ES 3.0, dengan profil performa otomatis (hemat / sedang / penuh) sesuai RAM dan chip HP.</p></div>
+    <div><h3 class="d">8 Mode • 12 Warna Tema</h3><p>Foto, Video, Potret, Sinematik, Malam, 360°, Slo-Mo, dan Selang Waktu dalam satu aplikasi.</p></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="head rv"><div><p class="eyebrow">Etalase Antarmuka</p><h2 class="d">Liquid Glass Showcase</h2></div><p>Arahkan kursor atau sentuh tiap bingkai untuk melihat efek kaca, bokeh, dan pemisah subjek.</p></div>
+  <div class="grid12">
+    <div class="s8 rv"><div class="tile t1"><div class="bg"></div><div class="row" style="justify-content:space-between"><span class="mono m">01 / Liquid Glass Viewfinder</span><span class="pillw m">4K • 60 FPS</span></div><div class="row" style="justify-content:space-between;align-items:flex-end"><div><h3 class="d" style="font-size:28px">Roda Zoom &amp; Rana Kaca Cair</h3><p style="font-size:13px;opacity:.7;margin-top:4px">Zoom hingga 10x, rana ber-pegas, dan kapsul mode berpembiasan.</p></div><div class="seg" id="zoomseg"><button>0.6x</button><button class="on">1x</button><button>2x</button></div></div></div></div>
+    <div class="s4 rv"><div class="tile t2" style="align-items:center;text-align:center;justify-content:center"><div class="bg"></div><span class="mono m">02 / Sinematik</span><div class="d" style="font-size:44px;font-weight:700;margin:12px 0">ƒ1.4</div><p style="font-size:12px;opacity:.75;max-width:200px">Bokeh hingga ƒ16, fokus bertahap ±0,4 detik, pelacakan subjek.</p></div></div>
+    <div class="s5 rv"><div class="tile t3"><div class="bg"></div><span class="mono m">03 / 360°</span><div><div class="d" style="font-size:34px;font-weight:700">PHOTO SPHERE</div><p style="font-size:12px;opacity:.75;margin-top:8px;max-width:220px">23 titik bidik otomatis, dijahit equirectangular dengan metadata GPano.</p></div></div></div>
+    <div class="s7 rv"><div class="tile t4"><div class="bg"></div><div class="row" style="justify-content:space-between"><span class="mono m">04 / Anti-Lag</span><span class="m" style="font-size:12px;color:var(--fg3)">HEMAT / SEDANG / PENUH</span></div><div><h3 class="d" style="font-size:26px">Kenali Chip &amp; RAM, Sesuaikan Efek</h3><p style="margin-top:10px;font-size:14px;font-weight:300;line-height:1.7;color:var(--fg2)">HP lemah mendapat analisis bokeh, blur kaca, dan animasi yang dikurangi; HP kelas atas membuka seluruh efek. Bisa diterapkan ulang dari Tentang › Inspeksi Hardware.</p></div></div></div>
+  </div>
+</div></section>
+
+<section class="sec" id="mode-kamera"><div class="wrap">
+  <div class="head rv"><div><p class="eyebrow">8 Mode Kamera</p><h2 class="d">Satu Aplikasi untuk Semua Gaya Momen</h2></div><p>Klik tiap mode untuk melihat detail fitur. Geser kapsul mode atau geser kiri/kanan di preview untuk berpindah.</p></div>
+  <div class="tabs rv" id="tabs"></div>
+  <div class="mode rv" id="mode"></div>
+</div></section>
+
+<section class="sec" id="keunggulan"><div class="wrap">
+  <div class="head rv"><div><p class="eyebrow">Arsitektur Pintar</p><h2 class="d">Dirancang untuk Kecepatan &amp; Presisi</h2></div></div>
+  <div class="g3c">
+    <div class="fc rv"><div><div class="ico">⚙</div><h3 class="d">Anti-Lag Otomatis</h3><p>Profil performa dipilih dari RAM dan chip. Analisis subjek hanya jalan di Potret &amp; Sinematik, blur kaca dihitung selang-seling bingkai.</p></div></div>
+    <div class="fc rv"><div><div class="ico">◐</div><h3 class="d">Antarmuka Liquid Glass</h3><p>Rana, dock rekaman, kapsul mode, dan ikon menu berupa kaca dengan pegas sungguhan. Warna tema 12 pilihan, kebeningan dan kilauan bisa diatur.</p></div></div>
+    <div class="fc rv"><div><div class="ico">▦</div><h3 class="d">Efek &amp; Pengolahan</h3><p>LUT <span class="m">.cube</span> sendiri, Filter, Gaya Foto, Cahaya Potret, watermark kaca/klasik dengan logo merek HP, dan penyempurnaan AI.</p></div></div>
+  </div>
+
+  <div class="panel rv"><div class="two">
+    <div>
+      <span class="eyebrow">Stabilisasi Video</span>
+      <h2 class="d">Video Tetap Tenang Walau HP Bergoyang</h2>
+      <p>Bila HP tidak membuka EIS untuk aplikasi lain, video dan Foto Live otomatis memakai stabilisasi giroskop (memotong sedikit gambar). Berlaku di preview dan video, tidak pada foto diam.</p>
+      <div class="sg"><div><h4 class="d">EIS bawaan HP</h4><p>Dipakai bila HP membukanya untuk aplikasi pihak ketiga.</p></div><div><h4 class="d">Stabil Gyro</h4><p>Peredam guncangan perangkat lunak berbasis sensor giroskop.</p></div></div>
+    </div>
+    <div class="sim">
+      <div class="row" style="justify-content:space-between"><span class="m" style="font-size:12px;letter-spacing:.14em;text-transform:uppercase">Demo Stabilisasi</span><span class="pillw m" id="tilt">Goyang: 0°</span></div>
+      <div class="horz"><div class="fr" id="hfr"><div class="sc" id="hsc"></div></div><span class="hz m" style="bottom:12px">GARIS HORIZON</span></div>
+      <div class="sb" id="sb"><button class="on">Off</button><button>Gyro</button><button>Gyro Kuat</button></div>
+      <div style="margin-top:14px"><div class="rng" style="margin:0 0 4px"><span>Goyangkan HP (-30° s/d +30°)</span></div><input type="range" id="hr" min="-30" max="30" value="18"></div>
+    </div>
+  </div></div>
+
+  <div class="panel rv"><span class="eyebrow">Hal yang Perlu Diketahui</span><h2 class="d">Terus Terang soal Batasan</h2>
+    <div class="sg">
+      <div><h4 class="d">Bokeh dari AI</h4><p>Pemisah subjek memakai model ML Kit, bukan sensor kedalaman. Rambut halus dan benda tipis masih bisa meleset.</p></div>
+      <div><h4 class="d">Megapiksel</h4><p>Hanya pilihan yang dibuka HP untuk aplikasi pihak ketiga. Foto dengan efek dibatasi sekitar 12 MP (sisi terpanjang 4096 px).</p></div>
+      <div><h4 class="d">Foto Live</h4><p>Format Motion Photo (±1,5 detik sebelum dan sesudah), diputar di Google Foto. HDR+ dan Foto Live tidak bisa aktif bersamaan.</p></div>
+      <div><h4 class="d">Slo-Mo</h4><p>120/240 fps bila didukung HP, direkam langsung tanpa LUT/watermark/AI dan tanpa suara.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="unduh"><div class="wrap">
+  <div class="head rv"><div><p class="eyebrow">Hitungan Mundur Rilis</p><h2 class="d">MRCam v2.3 Segera Hadir</h2></div><p>Rilis Selasa, 15 Desember 2026 pukul 13.00 WIB. Tombol unduh otomatis aktif saat hitungan mundur selesai.</p></div>
+  <div class="card rv" style="margin-top:0">
+    <div class="row" style="justify-content:space-between;border-bottom:1px solid var(--hair);padding-bottom:16px;margin-bottom:24px"><span class="badge" id="stat">⏱ Segera Rilis</span><span class="m" style="font-size:11px;color:var(--fg3)">15 DES 2026 • 13:00 WIB</span></div>
+    <div class="cd" id="cd" aria-live="off">
+      <div><b class="d" id="cdD">00</b><small>Hari</small></div><div><b class="d" id="cdH">00</b><small>Jam</small></div><div><b class="d" id="cdM">00</b><small>Menit</small></div><div><b class="d" id="cdS">00</b><small>Detik</small></div>
+    </div>
+    <div class="row" style="margin-top:28px">
+      <a class="btn" id="dl" href="#unduh" aria-disabled="true" style="opacity:.35;pointer-events:none">🔒 <span id="dlt">Unduh MRCam V2.3 (APK)</span></a>
+      <span class="m" style="font-size:12px;color:var(--fg3)">Gratis • Bebas Iklan • 129 MB • Android 11+</span>
+    </div>
+    <div class="row" style="margin-top:18px;gap:10px"><a href="https://www.tiktok.com/@rzqy_lyrics?_r=1&amp;_t=ZS-9C7wwAH3E2L" target="_blank" rel="noopener noreferrer" class="btn o">♪ <span data-en="Follow my TikTok">Follow TikTok</span> ↗</a><a href="https://whatsapp.com/channel/0029Vb9uIir8PgsE8LHFSb3n" target="_blank" rel="noopener noreferrer" class="btn o">✆ <span data-en="Follow the Channel">Follow Saluran WhatsApp</span> ↗</a></div>
+    <p style="margin-top:14px;font-size:12px;color:var(--fg3)">Setelah diunduh, izinkan “Instal aplikasi tidak dikenal” di pengaturan HP, lalu buka file <span class="m">MRCam V2.3.apk</span>.</p>
+  </div>
+  <div class="panel rv"><span class="eyebrow">Cara Pakai Singkat</span>
+    <div class="tw"><table><thead><tr><th>Aksi</th><th>Cara</th></tr></thead><tbody>
+      <tr><td>Ganti mode</td><td>Geser kapsul mode, atau geser kiri/kanan di preview</td></tr>
+      <tr><td>Fokus / kunci AE-AF</td><td>Ketuk objek / tahan di objek</td></tr>
+      <tr><td>Zoom</td><td>Cubit, ketuk angka, atau geser angka untuk roda zoom (maks 10x)</td></tr>
+      <tr><td>Rana</td><td>Tombol bulat atau tombol volume; di mode Foto, tahan untuk video cepat</td></tr>
+      <tr><td>Apertur</td><td>Mode Potret / Sinematik: geser penggaris ƒ1,4 – ƒ16</td></tr>
+      <tr><td>LUT sendiri</td><td>Menu › Impor LUT (file <span class="m">.cube</span>)</td></tr>
+    </tbody></table></div>
+  </div>
+</div></section>
+</main>
+
+<footer id="tentang"><div class="wrap">
+  <div class="g">
+    <div><div class="d" style="font-size:24px;font-weight:700;text-transform:uppercase">MRCam</div><p class="mut" style="margin-top:12px">Aplikasi kamera Android bergaya iOS Liquid Glass, dibuat dengan Java, Camera2, dan OpenGL.</p><div class="m" style="margin-top:12px;font-size:12px;color:var(--footmut)">Android 11+ • v2.3.0</div></div>
+    <div><div class="lbl">Navigasi</div><ul><li><a href="#top">MRCam v2.3</a></li><li><a href="#rilis">Rilis</a></li><li><a href="#mode-kamera">8 Mode</a></li><li><a href="#keunggulan">Fitur</a></li><li><a href="#unduh">Unduh</a></li></ul></div>
+    <div class="cr"><div class="lbl">Tentang &amp; Kredit</div><div><small>Created by</small>mrzqim</div><div><small>Teknologi</small>Camera2 • OpenGL ES 3.0 • ML Kit</div><div class="lbl" style="margin-top:20px">Ikuti</div><div class="row" style="gap:10px"><a href="https://www.tiktok.com/@rzqy_lyrics?_r=1&amp;_t=ZS-9C7wwAH3E2L" target="_blank" rel="noopener noreferrer" class="btn o fb">♪ <span data-en="Follow my TikTok">Follow TikTok</span> ↗</a><a href="https://whatsapp.com/channel/0029Vb9uIir8PgsE8LHFSb3n" target="_blank" rel="noopener noreferrer" class="btn o fb">✆ <span data-en="Follow the Channel">Follow Saluran WhatsApp</span> ↗</a></div></div>
+  </div>
+  <div class="bar"><span>© 2026 MRCam — mrzqim</span><a href="#top">↑ Kembali ke Atas</a></div>
+</div></footer>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+/* theme */
+var root=document.documentElement,tl=$('#tl');
+function setTheme(t){root.setAttribute('data-theme',t);tl.textContent=t==='dark'?'☀':'☾';var mc=document.querySelectorAll('meta[name=theme-color]');}
+setTheme(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+$('#theme').onclick=function(){setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark')};
+/* language (nav + key texts) */
+var store=new WeakMap();
+document.querySelectorAll('[data-en]').forEach(function(e){store.set(e,e.innerHTML)});
+document.querySelectorAll('#lang button').forEach(function(b){b.onclick=function(){
+  document.querySelectorAll('#lang button').forEach(function(x){x.classList.toggle('on',x===b)});
+  var en=b.dataset.l==='en';root.lang=en?'en':'id';
+  document.querySelectorAll('[data-en]').forEach(function(e){e.innerHTML=en?e.dataset.en:store.get(e)});
+}});
+/* hamburger menu */
+var bg=$('#burger'),mn=$('#mnav'),bp=$('#bp');
+function menu(o){mn.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);bp.setAttribute('d',o?'M6 6l12 12M18 6L6 18':'M4 7h16M4 12h16M4 17h16')}
+bg.onclick=function(){menu(!mn.classList.contains('open'))};
+mn.querySelectorAll('a').forEach(function(a){a.onclick=function(){menu(false)}});
+addEventListener('resize',function(){if(innerWidth>=1024)menu(false)});
+/* reveal */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});
+/* countdown: 15 Des 2026 13:00 WIB */
+var APK_URL='';/* isi dengan link unduhan APK (mis. GitHub Releases) */
+var T=Date.parse('2026-12-15T13:00:00+07:00');
+function p(n){return(n<10?'0':'')+n}
+function tick(){var d=T-Date.now();
+  if(d<=0){['D','H','M','S'].forEach(function(k){$('#cd'+k).textContent='00'});$('#stat').textContent='✓ Sudah Dirilis!';var a=$('#dl');a.style.opacity=1;a.style.pointerEvents='auto';a.removeAttribute('aria-disabled');a.firstChild.textContent='⬇ ';if(APK_URL){a.href=APK_URL;a.setAttribute('download','')}return}
+  var s=Math.floor(d/1000);$('#cdD').textContent=p(Math.floor(s/86400));$('#cdH').textContent=p(Math.floor(s%86400/3600));$('#cdM').textContent=p(Math.floor(s%3600/60));$('#cdS').textContent=p(s%60);setTimeout(tick,500)}
+tick();
+/* nav cta on scroll */
+addEventListener('scroll',function(){$('#cta').style.display=(scrollY>400&&innerWidth>600)?'inline-flex':'none'},{passive:true});
+/* zoom seg */
+document.querySelectorAll('#zoomseg button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#zoomseg button').forEach(function(x){x.classList.toggle('on',x===b)})}});
+/* modes */
+var M=[
+['Selang Waktu','Time-lapse','Waktu dipercepat','Satu bingkai tiap 0,5 detik, diputar 30 fps menjadi video singkat.',['Satu bingkai per 0,5 detik','Diputar 30 fps','Bisa memakai LUT, watermark, dan AI'],['Interval','0,5 dtk'],['Putar','30 fps'],['Format','MP4']],
+['Slo-Mo','Slow motion','Gerak lambat','Merekam 120/240 fps langsung dari kamera bila HP mendukung. Bila tidak, 60 fps diperlambat.',['120 / 240 fps sesuai HP','Tanpa LUT, watermark, dan AI','Direkam tanpa suara'],['FPS','120/240'],['Fallback','60 fps'],['Format','MP4']],
+['Sinematik','ƒ1.4 – ƒ16 Bokeh','Video bergaya film dengan bokeh','Bokeh variabel per piksel dari peta CoC perkiraan. Fokus berpindah bertahap ±0,4 detik, tanpa halo dan kedip.',['Preset ƒ 1.4 / 1.8 / 2.8 / 4.0','Ketuk untuk pindah fokus, tahan untuk kunci pelacakan','Subjek utama stabil dan dilacak halus'],['Apertur','ƒ1.4–16'],['Fokus','Lacak AF'],['Subjek','ML Kit']],
+['Video','Rekam standar','Video tajam dan stabil','Rekam 480p hingga 4K di 24/30/60 fps (sesuai HP), HEVC bila didukung, dengan stabilisasi gyro opsional.',['Resolusi 480p – 4K','Jeda dan ambil foto saat merekam','Rana berubah jadi kotak merah bersudut bulat'],['Resolusi','480p–4K'],['FPS','24/30/60'],['Codec','HEVC/H.264']],
+['Foto','Foto &amp; Foto Live','Foto dengan HDR+ dan Foto Live','Foto JPEG tanpa efek disimpan persis keluaran prosesor kamera HP. Tersedia HDR+, Foto Live, flash ala iPhone, dan timer.',['HDR+: 3 jepretan (0, -2, +2 EV) digabung','Foto Live: Motion Photo 1–6 detik','Tahan rana untuk video cepat'],['Format','JPEG'],['Live','Motion Photo'],['Aspek','4:3 • 16:9']],
+['Potret','Cahaya Potret','Bokeh dan cahaya studio','Bokeh dari pemisahan subjek AI, lengkap dengan pilihan Cahaya Potret dan penggaris apertur.',['Natural, Studio, Kontur, Panggung','Panggung Mono dan Nuansa Terang Mono','Bokeh otomatis walau tanpa objek'],['Apertur','ƒ1.4–16'],['Cahaya','6 gaya'],['Subjek','AI']],
+['Malam','4–8 jepretan digabung','Terang di tempat gelap','Beberapa jepretan digabung untuk mengurangi noise. Tahan HP diam selama pengambilan.',['4 sampai 8 jepretan','Penggabungan otomatis','Cocok untuk adegan redup'],['Jepretan','4–8'],['Tips','Tahan diam'],['Format','JPEG']],
+['360°','Photo Sphere','Foto panorama bola penuh','Ketuk rana lalu arahkan lingkaran tengah ke tiap titik. Hasil dijahit equirectangular dengan metadata Photo Sphere.',['23 titik bidik otomatis','Penyelarasan antar-foto ±4°','Dikenali Google Foto sebagai 360°'],['Titik','23'],['Toleransi','5°'],['Hasil','Equirect.']]
+];
+var tabs=$('#tabs'),box=$('#mode'),cur=4;
+M.forEach(function(m,i){var b=document.createElement('button');b.innerHTML=m[0];b.onclick=function(){cur=i;draw()};tabs.appendChild(b)});
+function draw(){
+  var m=M[cur];tabs.querySelectorAll('button').forEach(function(b,i){b.classList.toggle('on',i===cur)});
+  var bok=(cur===2||cur===5);
+  box.innerHTML='<div><h3 class="d">'+m[0]+'</h3><p class="sub">'+m[2]+'</p><span class="chip" style="height:28px;margin-bottom:12px">'+m[1]+'</span><p class="b">'+m[3]+'</p><ul>'+m[4].map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul><div class="stats">'+m.slice(5).map(function(s){return'<div><small>'+s[0]+'</small><b class="m">'+s[1]+'</b></div>'}).join('')+'</div></div>'
+  +'<div class="sim"><div class="row" style="justify-content:space-between"><span class="m" style="font-size:11px;letter-spacing:.14em;text-transform:uppercase">Simulasi '+m[0]+'</span><span class="pillw m" id="fv">'+(bok?'ƒ1.8':'AUTO')+'</span></div><div class="view" id="vw"><div class="bk" id="bk"></div><div class="sub1" id="sj" style="left:calc(50% - 48px);top:60px"></div><span class="m">'+(bok?'Ketuk untuk pindah fokus':m[0])+'</span></div>'
+  +(bok?'<input type="range" id="ap" min="1.4" max="16" step=".2" value="1.8"><div class="rng m"><span>ƒ1.4 (Blur Maksimal)</span><span>ƒ16 (Fokus Luas)</span></div>':'<div class="rng m"><span>Mode '+m[0]+' aktif</span><span>MRCam v2.3</span></div>')+'</div>';
+  if(bok){
+    var ap=$('#ap'),bk=$('#bk'),sj=$('#sj'),focusOn=true;
+    function bl(){var f=parseFloat(ap.value);$('#fv').textContent='ƒ'+f.toFixed(1);bk.style.filter='blur('+(focusOn?Math.max(0,(16-f)/16*8):0)+'px)';sj.style.filter='blur('+(focusOn?0:Math.max(0,(16-f)/16*5))+'px)'}
+    ap.oninput=bl;$('#vw').onclick=function(){focusOn=!focusOn;sj.style.left=focusOn?'calc(50% - 48px)':'18%';bl()};bl();
+  }
+}
+draw();
+/* stabilization demo */
+var hr=$('#hr'),hs=$('#hsc'),hf=$('#hfr'),mode=0;
+document.querySelectorAll('#sb button').forEach(function(b,i){b.onclick=function(){mode=i;document.querySelectorAll('#sb button').forEach(function(x){x.classList.toggle('on',x===b)});up()}});
+function up(){var a=+hr.value;$('#tilt').textContent='Goyang: '+(a>0?'+':'')+a+'°';var s=[0,.65,.92][mode];hf.style.transform='rotate('+a+'deg)';hs.style.transform='rotate('+(-a*s)+'deg)'}
+hr.oninput=up;up();
+})();
+</script>
+</body>
+</html>
